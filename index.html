@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>测试页面</title>
+  <style>
+    body { margin: 0; padding: 24px 16px; font-family: system-ui, "Microsoft YaHei", sans-serif; line-height: 1.7; background: #f5f5f5; color: #222; }
+    main { max-width: 640px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>测试页面</h1>
+    <p>如果你能看到这一行字，说明网页已经能正常访问。</p>
+    <p>生成时间：2026-12-24</p>
+    <p>屏幕宽度：<span id="w"></span> 像素</p>
+  </main>
+  <script>document.getElementById('w').textContent = window.innerWidth;</script>
+</body>
+</html>
