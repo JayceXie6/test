@@ -185,8 +185,8 @@ function route(){
   if(section==='read') reader(p||current,m||mode);
   if(section==='message'){
     $('status').textContent='';
-    if(p){$('kind').value='族谱纠错'; $('ref').value=label(p)+' '+(Object.hasOwn(modes,m)?modes[m]:'')}
-    else if($('kind').value==='族谱纠错'&&!$('form').elements.body.value){$('ref').value='';$('kind').selectedIndex=0}
+    if(p) $('kind').value='族谱纠错';
+    else if($('kind').value==='族谱纠错'&&!$('form').elements.body.value) $('kind').selectedIndex=0;
   }
   if(paperTop!==null){
     window.scrollBy(0,$('paper').getBoundingClientRect().top-paperTop);
@@ -198,9 +198,10 @@ window.addEventListener('hashchange',route); route();
 // 仅正式域名使用线上接口，本机试用不外发。
 const localMessages=location.origin==='http://127.0.0.1:8765';
 const endpoint=localMessages?'/messages':location.origin==='https://baoshuchuanfang.com'
-  ?'https://baoshuchuanfang-api.xiesijie1.workers.dev/messages':'';
+  ?'https://api.baoshuchuanfang.com/messages':'';
 if(endpoint){
-  $('warning').textContent=localMessages?'本机试用：留言仅保存到这台电脑。':'留言和联系方式将经 Cloudflare 转发，可能在境外处理，保存至整理者的飞书多维表格。';
+  if(localMessages) $('warning').textContent='本机试用：留言仅保存到这台电脑。';
+  else $('warning').remove();
   $('submit').disabled=false;
   $('form').onsubmit=async e=>{
     e.preventDefault(); const data=Object.fromEntries(new FormData(e.target));
