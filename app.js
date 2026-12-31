@@ -17,23 +17,32 @@ $('next').onclick=$('more').onclick=()=>openPage(current.n+1);
 $('go').onclick=()=>{if($('num').reportValidity())openPage(Number($('num').value))};
 $('num').required=true;
 $('num').onkeydown=e=>{if(e.key==='Enter') $('go').click()};
-$('scan').onclick=()=>$('scan').classList.toggle('large');
+$('scan').onclick=()=>{
+  const large=$('scan').classList.toggle('large');
+  $('paper').scrollLeft=large && mode!=='translation' ? $('paper').scrollWidth : 0;
+};
 $('scan').onkeydown=e=>{if(e.key==='Enter') $('scan').click()};
 function reader(p,requested){
-  current=p; mode=Object.hasOwn(modes,requested)&& (requested==='scan'||p[requested]) ? requested:'scan';
+  const available=k=>k==='scan'||p[k]||(k==='simple'&&p.simpleText);
+  current=p; mode=Object.hasOwn(modes,requested)&&available(requested) ? requested:'scan';
   const max=volumes[p.vol].length;
   $('volume').value=p.vol; $('num').value=p.n; $('num').max=max; $('total').textContent='/ '+max;
   $('prev').disabled=p.n===1; $('next').disabled=$('more').disabled=p.n===max;
   $('title').textContent=label(p)+(p.vol===1?'　'+p.title:'');
   $('tabs').replaceChildren();
   for(const [k,v] of Object.entries(modes)){
-    const b=document.createElement('button'); b.textContent=v; b.disabled=k!=='scan'&&!p[k]; b.setAttribute('aria-pressed',k===mode);
+    const b=document.createElement('button'); b.textContent=v; b.disabled=!available(k); b.setAttribute('aria-pressed',k===mode);
     b.onclick=()=>location.hash=url(p,k); $('tabs').append(b);
   }
-  $('hint').textContent=[p.label,p.vol===2?'本卷暂仅提供影印。':!p.translation?'世系图暂无译文，亲属关系以原图连线为准。':'',mode==='scan'?'点图放大或还原，放大后可拖动滚动条。':mode==='simple'?'自动转简，姓名请核对影印。':''].filter(Boolean).join('　');
-  $('scan').hidden=mode!=='scan'; $('scan').style.display=mode==='scan'?'block':'none'; $('scan').className='';
-  if(mode==='scan') $('scan').src=`pages/${p.vol}-${p.n}.jpg`;
-  $('paper').scrollLeft=0; $('copy').hidden=mode==='scan'; $('copy').textContent=p[mode]||'';
+  const textOnly=mode==='simple' && !!p.simpleText;
+  $('hint').textContent=[p.label,p.vol===2?'本卷暂仅提供影印。':!p.translation?'世系图暂无译文，亲属关系以原图连线为准。':'',textOnly?'本页没有简体排版，展示自动转简文字稿。':'点图放大或还原。'].filter(Boolean).join('　');
+  const img=$('scan');
+  img.style.display=textOnly?'none':'block'; img.className='';
+  if(!textOnly){
+    img.alt=label(p)+' '+modes[mode];
+    img.src='pages/'+(mode==='scan'?`${p.vol}-${p.n}.jpg`:p[mode]);
+  }
+  $('paper').scrollLeft=0; $('copy').hidden=!textOnly; $('copy').textContent=textOnly?p.simpleText:'';
   $('correct').href=`#message/${p.vol}/${p.n}/${mode}`;
 }
 function route(){
