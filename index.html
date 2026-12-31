@@ -6,6 +6,21 @@
 .notice{margin-bottom:16px;padding:12px 16px;font-size:16px}.notice a{color:#943c25;text-decoration:underline;text-underline-offset:4px}#copy{position:relative;min-height:150px}#copy::after{content:'';position:absolute;inset:0;pointer-events:none;background:url('watermark.svg') center top repeat;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .local{max-width:850px;margin:20px auto}.local small{letter-spacing:.2em;color:#943c25}.local p{line-height:2;max-width:42em}.local figure{margin:0 0 28px}.local img{width:100%;display:block;max-height:420px;object-fit:cover;object-position:center 28%}.local figcaption{font-size:14px;color:#65594b;margin-top:6px}@media(max-width:420px){nav{font-size:clamp(13px,3.85vw,16px)}}
 #history{font-size:14px;color:#65695f}#history summary{color:inherit;width:fit-content;padding:8px 0}#history summary:hover{color:#933b2b}#history dl{display:grid;grid-template-columns:4em 1fr;gap:6px 16px;max-width:44em;margin:4px 0 14px}#history dd{margin:0;color:#414a43}
+#viewer{background:#fffef8;border:1px solid #d6cfbf;border-radius:6px;overflow:hidden;overflow-anchor:none}
+.tools,.turn,.scale{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.tools,.turn{padding:8px 12px;background:#eeeadd}
+#viewer button{font-size:16px;padding:6px 12px;min-height:42px}
+#viewer button:disabled{opacity:.55}#full,#more{background:#284b40;color:white}
+.scale{border:1px solid #ccc4b5;background:#fffef8;border-radius:5px;gap:0}
+.scale button{border:none}#viewer #ratio{font-size:14px;padding-inline:3px;min-width:54px;font-variant-numeric:tabular-nums}
+#position{font-size:15px;text-align:center}#paper{border:0;padding:0;max-height:74vh;max-height:74dvh;overflow:auto;overflow-anchor:none;touch-action:pan-x pan-y;scrollbar-width:thin}
+#sheet{overflow:hidden}#scan{aspect-ratio:auto 2200/1544;user-select:none;-webkit-user-drag:none}
+#sheet[data-side] #scan{width:190%;max-width:none}#sheet[data-side=right] #scan{transform:translateX(-47.368421%)}
+#paper #copy{padding:12px}#viewer.expanded{position:fixed;inset:0;z-index:1000;border:none;border-radius:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#viewer.expanded #paper{flex:1;min-height:0;max-height:none;overscroll-behavior:contain}
+html:has(.expanded){overflow:hidden}
+@media(max-width:760px){#viewer:not(.expanded){margin-inline:-3vw}.tools,.turn{padding:6px}#viewer button{padding:6px 9px;font-size:15px}#position{font-size:14px}#viewer #paper{max-height:calc(100dvh - 124px)}}
+#paper #copy.prose{max-width:34em;padding:clamp(16px,4vw,40px);margin:0 auto;line-height:1.85;white-space:normal}#copy.prose h3{font-size:1.18em;line-height:1.5;margin:0 0 .8em}#copy.prose p{margin:0 0 .85em;text-indent:2em}#copy.prose small{color:#943c25;display:block;margin-bottom:1em}
 </style></head><body>
 <header><a href="#home"><b>謝</b>宝树传芳</a><nav><a href="#home">首页</a><a href="#intro">家乡介绍</a><a href="#scenery">家乡风景</a><a href="#read">在线读谱</a><a href="#message">留言板</a></nav></header>
 <main>
@@ -13,7 +28,16 @@
 <section id="intro" class="local" hidden><small>福建 · 泉州 · 南安</small><h1>家乡介绍</h1><h2>我们的家乡，杏东</h2><p>杏东在福建泉州南安，是我们谢氏族人的家乡。南安地处闽南，晋江流域的东溪、西溪流经南安。乡亲们平日说的闽南话，到了外地，往往听上几句就能认出同乡。</p><p>你从前回杏东，走的是哪条路？路上经过的地方，长辈用闽南话怎么称呼？如果你记得老地名、老屋的故事，或是家乡过节的习俗，欢迎写下来，也让没回过杏东的晚辈认识家乡。</p><div class="row"><a class="btn primary" href="#scenery">看家乡风景 →</a><a class="btn" href="#message">讲讲家乡故事</a></div></section>
 <section id="scenery" class="local" hidden><small>南安 · 杏东</small><h1>家乡风景</h1><figure><img src="eaves.svg" alt="闽南红瓦燕尾脊插画"><figcaption>闽南屋檐 · 示意插画，非杏东实景</figcaption></figure><h2>征集杏东的第一张照片</h2><p>老屋门前的巷子、回家的路、同一处地方的新旧照片，都欢迎分享。请先留言告诉我们拍摄地点、时间和联系方式，我们会联系你取图，确认授权后再展示。</p><a class="btn primary" href="#message">留言提供照片线索 →</a></section>
 <section id="read" hidden><aside class="notice">通过人工智能进行整理，如有任何错误，请见谅。有任何疑问请<a id="ask" href="#message">留言</a>。</aside><details><summary>分卷目录与阅读说明</summary><p>卷一 · 88 页　前 53 页可读四个版本，世系图可看影印和繁简识读稿。</p><div id="contents" class="row"></div><p><a class="btn" href="#read/2/1/scan">卷二 · 110 页影印 →</a></p><p class="note">本网站按原卷扫描顺序计页，含封面。识读稿中 □ 表示字迹不清，［甲/乙］表示读法存疑。简体由识读稿自动转换，姓名、亲属关系请核对影印。</p></details><div class="bar"><select id="volume" aria-label="选卷"><option value="1">卷一</option><option value="2">卷二</option></select><div class="row"><button id="prev">上一页</button><input type="number" min="1" id="num" aria-label="页码"><span id="total"></span><button id="go">跳转</button><button id="next">下一页</button></div></div>
-<h2 id="title"></h2><div id="tabs" class="row"></div><p id="hint" class="note"></p><div id="paper"><img id="scan" alt="原谱影印" tabindex="0"><article id="copy"></article></div><div class="bar"><a id="correct" class="btn">指出本页错误</a><button id="more">下一页 →</button></div>
+<h2 id="title"></h2><div id="tabs" class="row"></div><p id="hint" class="note"></p><div id="viewerSlot"><div id="viewer">
+  <div class="tools">
+    <button id="layout" aria-label="切换单页和双页">单页</button>
+    <div class="scale"><button id="minus" aria-label="缩小">−</button><button id="ratio" title="恢复适应宽度" aria-label="恢复适应宽度">100%</button><button id="plus" aria-label="放大">＋</button></div>
+    <button id="full">全屏</button>
+  </div>
+  <div id="paper"><div id="sheet"><img id="scan" alt="原谱影印" draggable="false" tabindex="0"></div><article id="copy"></article></div>
+  <div class="turn"><button id="back">上一页</button><span id="position" aria-live="polite"></span><button id="more">下一页</button></div>
+</div></div>
+<div class="bar"><a id="correct" class="btn">指出本页错误</a><small>点百分比恢复原大小</small></div>
 <details id="history">
   <summary>版本记录 · v0.1 · 2026-12-31</summary>
   <dl>

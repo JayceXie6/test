@@ -12,14 +12,130 @@ function openPage(n){
   if(p) location.hash=url(p,mode);
 }
 $('volume').onchange=()=>location.hash=url(volumes[$('volume').value][0],'scan');
-$('prev').onclick=()=>openPage(current.n-1);
-$('next').onclick=$('more').onclick=()=>openPage(current.n+1);
+const viewer=$('viewer'), paper=$('paper'), sheet=$('sheet');
+let single=matchMedia('(max-width:760px)').matches, left=false, zoom=100;
+const canSplit=(p,m)=>m!=='translation' && (p.vol===1 ? p.n>=3 && p.n<=53 : p.n>=2);
+const split=()=>single && canSplit(current,mode);
+let largeTranslation=true, textZoom=100, imageZoom=100;
+const isLargeText=()=>mode==='translation' && largeTranslation && !!current.paragraphs;
+function turn(step){
+  if(split() && (step>0 ? !left : left)){
+    location.hash=url(current,mode)+(left?'':'/left');
+    return;
+  }
+  const p=volumes[current.vol][current.n-1+step];
+  if(p) location.hash=url(p,mode)+(step<0 && single && canSplit(p,mode)?'/left':'');
+}
+$('prev').onclick=$('back').onclick=()=>turn(-1);
+$('next').onclick=$('more').onclick=()=>turn(1);
+$('layout').onclick=()=>{
+  if(mode==='translation'){
+    largeTranslation=!largeTranslation;
+    reader(current,mode);
+    return;
+  }
+  single=!single; left=false;
+  history.replaceState(null,'',url(current,mode));
+  refreshView();
+};
+function refreshView(){
+  // 两半页在版心处略有重叠，避免扫描偏移吃掉靠中间的字。
+  if(split()) sheet.dataset.side=left?'left':'right';
+  else delete sheet.dataset.side;
+  const translation=mode==='translation' && !!current.paragraphs;
+  $('layout').disabled=!translation && !canSplit(current,mode);
+  $('layout').textContent=translation?(largeTranslation?'看原版':'大字版'):$('layout').disabled?'整页':split()?'看双页':'看单页';
+  $('layout').setAttribute('aria-label',$('layout').textContent);
+  $('position').textContent=label(current)+(split()?(left?' · 左':' · 右'):'');
+  $('prev').disabled=$('back').disabled=current.n===1 && !left;
+  $('next').disabled=$('more').disabled=current.n===volumes[current.vol].length && (!split()||left);
+  setZoom(zoom);
+  paper.scrollTop=0;
+  paper.scrollLeft=mode==='translation'||sheet.hidden?0:paper.scrollWidth;
+}
+function setZoom(value,x=paper.clientWidth/2,y=paper.clientHeight/2){
+  const old=zoom;
+  zoom=Math.round(Math.min(300,Math.max(100,value)));
+  $('ratio').textContent=zoom+'%'; $('minus').disabled=zoom<=100; $('plus').disabled=zoom>=300;
+  sheet.style.width=zoom+'%';
+  if(isLargeText()) textZoom=zoom;
+  else imageZoom=zoom;
+  $('copy').style.fontSize=(isLargeText()?24:20)*zoom/100+'px';
+  $('scan').style.cursor=zoom>100?'grab':'zoom-in';
+  if(old!==zoom){
+    paper.scrollLeft=(paper.scrollLeft+x)*zoom/old-x;
+    paper.scrollTop=(paper.scrollTop+y)*zoom/old-y;
+  }
+}
+$('minus').onclick=()=>setZoom(zoom-25);
+$('plus').onclick=()=>setZoom(zoom+25);
+$('ratio').onclick=()=>setZoom(100);
+let pinch,drag,suppressClick=false;
+const distance=([a,b])=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+paper.addEventListener('touchstart',e=>{
+  suppressClick=e.touches.length>1;
+  if(e.touches.length===2) pinch={start:distance(e.touches),zoom};
+},{passive:true});
+paper.addEventListener('touchmove',e=>{
+  suppressClick=true;
+  if(!pinch || e.touches.length!==2)return;
+  if(e.cancelable)e.preventDefault();
+  const [a,b]=e.touches,rect=paper.getBoundingClientRect();
+  setZoom(pinch.zoom*distance(e.touches)/pinch.start,(a.clientX+b.clientX)/2-rect.left,(a.clientY+b.clientY)/2-rect.top);
+},{passive:false});
+for(const event of ['touchend','touchcancel'])paper.addEventListener(event,()=>pinch=null);
+$('scan').onpointerdown=e=>{
+  if(e.pointerType!=='mouse'||e.button!==0)return;
+  suppressClick=false;
+  if(zoom===100 && paper.scrollHeight<=paper.clientHeight)return;
+  e.target.setPointerCapture(e.pointerId);
+  drag={x:e.clientX,y:e.clientY,left:paper.scrollLeft,top:paper.scrollTop};
+};
+$('scan').onpointermove=e=>{
+  if(!drag)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(Math.hypot(dx,dy)>4)suppressClick=true;
+  paper.scrollTo(drag.left-dx,drag.top-dy);
+};
+$('scan').onlostpointercapture=()=>drag=null;
+let savedTop=0;
+function expanded(on){
+  if(viewer.classList.contains('expanded')===on)return;
+  if(on){
+    savedTop=viewer.getBoundingClientRect().top;
+    $('viewerSlot').style.height=viewer.offsetHeight+'px';
+  }
+  viewer.classList.toggle('expanded',on);
+  $('full').textContent=on?'退出':'全屏';
+  if(!on){
+    $('viewerSlot').style.height='';
+    if(!$('read').hidden)window.scrollBy(0,viewer.getBoundingClientRect().top-savedTop);
+  }
+}
+function closeViewer(){
+  if(document.fullscreenElement===viewer)document.exitFullscreen().catch(()=>expanded(false));
+  else expanded(false);
+}
+$('full').onclick=()=>{
+  if(viewer.classList.contains('expanded'))return closeViewer();
+  expanded(true);
+  // 微信及部分手机不支持原生全屏时，仍保留占满视口的阅读层。
+  if(document.fullscreenEnabled)viewer.requestFullscreen().catch(()=>{});
+};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)expanded(false)});
+document.addEventListener('keydown',e=>{
+  if(!viewer.classList.contains('expanded'))return;
+  if(e.key==='Escape')closeViewer();
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}
+});
 $('go').onclick=()=>{if($('num').reportValidity())openPage(Number($('num').value))};
 $('num').required=true;
 $('num').onkeydown=e=>{if(e.key==='Enter') $('go').click()};
-$('scan').onclick=()=>{
-  const large=$('scan').classList.toggle('large');
-  $('paper').scrollLeft=large && mode!=='translation' ? $('paper').scrollWidth : 0;
+$('scan').onclick=e=>{
+  if(suppressClick && e.detail)return;
+  const r=paper.getBoundingClientRect();
+  if(e.detail)setZoom(zoom===100?175:100,e.clientX-r.left,e.clientY-r.top);
+  else setZoom(zoom===100?175:100);
 };
 $('scan').onkeydown=e=>{if(e.key==='Enter') $('scan').click()};
 function reader(p,requested){
@@ -27,27 +143,42 @@ function reader(p,requested){
   current=p; mode=Object.hasOwn(modes,requested)&&available(requested) ? requested:'scan';
   const max=volumes[p.vol].length;
   $('volume').value=p.vol; $('num').value=p.n; $('num').max=max; $('total').textContent='/ '+max;
-  $('prev').disabled=p.n===1; $('next').disabled=$('more').disabled=p.n===max;
+  left=split() && location.hash.endsWith('/left');
   $('title').textContent=label(p)+(p.vol===1?'　'+p.title:'');
   $('tabs').replaceChildren();
   for(const [k,v] of Object.entries(modes)){
     const b=document.createElement('button'); b.textContent=v; b.disabled=!available(k); b.setAttribute('aria-pressed',k===mode);
-    b.onclick=()=>location.hash=url(p,k); $('tabs').append(b);
+    b.onclick=()=>location.hash=url(p,k)+(left&&canSplit(p,k)?'/left':''); $('tabs').append(b);
   }
-  const textOnly=mode==='simple' && !!p.simpleText;
-  $('hint').textContent=[p.label,p.vol===2?'本卷暂仅提供影印。':!p.translation?'世系图暂无译文，亲属关系以原图连线为准。':'',textOnly?'本页没有简体排版，展示自动转简文字稿。':'点图放大或还原。'].filter(Boolean).join('　');
+  const textOnly=isLargeText() || (mode==='simple' && !!p.simpleText);
+  zoom=isLargeText()?textZoom:imageZoom;
+  $('hint').textContent=[p.label,p.vol===2?'本卷暂仅提供影印。':!p.translation?'世系图暂无译文，亲属关系以原图连线为准。':'',isLargeText()?'大字版 · 点＋可继续放大文字。':textOnly?'本页没有简体排版，展示自动转简文字稿。':'点图放大或还原。'].filter(Boolean).join('　');
   const img=$('scan');
-  img.style.display=textOnly?'none':'block'; img.className='';
+  sheet.hidden=textOnly;
   if(!textOnly){
     img.alt=label(p)+' '+modes[mode];
     img.src='pages/'+(mode==='scan'?`${p.vol}-${p.n}.jpg`:p[mode]);
   }
-  $('paper').scrollLeft=0; $('copy').hidden=!textOnly; $('copy').textContent=textOnly?p.simpleText:'';
+  const copy=$('copy');
+  copy.hidden=!textOnly;
+  copy.classList.toggle('prose',isLargeText());
+  copy.textContent=textOnly && !isLargeText()?p.simpleText:'';
+  if(isLargeText()){
+    const add=(tag,value)=>{const el=document.createElement(tag);el.textContent=value;copy.append(el)};
+    add('h3',p.translationTitle);
+    if(p.warning)add('small',p.warning);
+    for(const paragraph of p.paragraphs)add('p',paragraph);
+  }
+  refreshView();
   $('correct').href=`#message/${p.vol}/${p.n}/${mode}`;
 }
 function route(){
   const [name,v,n,m]=location.hash.slice(1).split('/');
   const section=['intro','scenery','read','message'].includes(name)?name:'home';
+  // 读谱内翻页或换版本时，以阅读框为锚点，抵消标题、提示换行带来的高度差。
+  if(section!=='read')closeViewer();
+  const reading = section==='read' && !$('read').hidden;
+  const paperTop = reading && window.scrollY>0 ? Math.max(0,$('paper').getBoundingClientRect().top) : null;
   document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==section);
   document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+section));
   const p=volumes[Number(v)]?.[Number(n)-1];
@@ -57,7 +188,11 @@ function route(){
     if(p){$('kind').value='族谱纠错'; $('ref').value=label(p)+' '+(Object.hasOwn(modes,m)?modes[m]:'')}
     else if($('kind').value==='族谱纠错'&&!$('form').elements.body.value){$('ref').value='';$('kind').selectedIndex=0}
   }
-  window.scrollTo(0,0);
+  if(paperTop!==null){
+    window.scrollBy(0,$('paper').getBoundingClientRect().top-paperTop);
+  }else if(!reading){
+    window.scrollTo(0,0);
+  }
 }
 window.addEventListener('hashchange',route); route();
 // 静态托管时留空；接通留言服务后填写 HTTPS 接口地址。
