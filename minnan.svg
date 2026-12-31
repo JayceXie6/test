@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 620">
+<defs>
+ <pattern id="brick" width="44" height="22" patternUnits="userSpaceOnUse"><rect width="44" height="22" fill="#bd5034"/><path d="M0 0H44M0 11H44M0 0V11M22 11V22" stroke="#efae7c" stroke-width="1.7"/><path d="M2 3H42" stroke="#aa3d29"/></pattern>
+ <pattern id="roof" width="17" height="15" patternUnits="userSpaceOnUse"><rect width="17" height="15" fill="#ab3c26"/><path d="M0 0V10Q8 18 17 10V0" fill="#cc5633" stroke="#823725" stroke-width="2"/><path d="M4 0V10" stroke="#ee9660" stroke-width="2"/></pattern>
+ <pattern id="flower" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" fill="#ffe5ad"/><path d="M16 1L31 16 16 31 1 16Z" fill="#286960"/><path fill="#f8d38a" d="M16 16Q6 5 16 5Q26 5 16 16Q27 6 27 16Q27 26 16 16Q26 27 16 27Q6 27 16 16Q5 26 5 16Q5 6 16 16"/><circle cx="16" cy="16" r="3" fill="#bf4226"/></pattern>
+ <pattern id="lattice" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#3c3830"/><path d="M15 0L30 15 15 30 0 15Z M0 0H30V30H0Z" stroke="#e0a269" stroke-width="3" fill="none"/></pattern>
+ <g id="wing"><path fill="url(#brick)" d="M0 340H190V563H0Z"/><path fill="url(#roof)" stroke="#7c3927" stroke-width="5" d="M-12 268Q54 306 190 300V377Q80 380 -25 361Z"/><path d="M-5 250Q24 302 190 295M-20 364Q76 380 190 377" fill="none" stroke="#27544b" stroke-width="9"/><path d="M29 397H116V534H29Z" fill="#efd6ac"/><path d="M38 406H107V525H38Z" fill="url(#lattice)"/></g>
+ <g id="window"><rect x="185" y="355" width="128" height="146" fill="#883d29"/><rect x="181" y="348" width="128" height="146" fill="#f6dfb8"/><rect x="190" y="357" width="110" height="128" fill="url(#flower)"/><circle cx="245" cy="420" r="47" fill="url(#lattice)" stroke="#fff0cc" stroke-width="7"/><path d="M174 346H316M173 499H317" stroke="#e6c096" stroke-width="10"/></g>
+ <g id="fin"><path d="M348 199Q176 202 105 65Q154 108 195 109Q137 80 132 23Q204 140 348 171Z" fill="#a43c27" stroke="#772f23" stroke-width="3"/><path d="M130 95Q197 176 348 184M151 64Q210 143 338 172" fill="none" stroke="#f6cd8d" stroke-width="5"/><path d="M166 125Q220 172 280 169" fill="none" stroke="#347569" stroke-width="8"/></g>
+ <g id="lantern"><path d="M0 0V107" stroke="#96301f" stroke-width="4"/><ellipse cy="49" rx="19" ry="29" fill="#df4729" stroke="#892a1b" stroke-width="3"/><ellipse cy="49" rx="10" ry="28" fill="none" stroke="#f2934b" stroke-width="2"/><path d="M-8 20H8M-8 78H8" stroke="#efb44b" stroke-width="7"/></g>
+</defs>
+<circle cx="450" cy="275" r="238" fill="#f5d6a4"/><circle cx="450" cy="275" r="252" fill="none" stroke="#ce905c" stroke-width="1.5"/>
+<g fill="none" stroke="#c29263" stroke-width="2"><path d="M36 206H234M63 194H159Q172 194 172 183T149 176Q148 146 119 158Q101 143 89 166H48M666 139H889M753 125H846Q839 106 817 110Q788 73 764 110H707"/></g>
+<use xlink:href="#wing"/><use xlink:href="#wing" transform="translate(900) scale(-1 1)"/>
+<path fill="url(#brick)" d="M136 289H764V560H136Z"/><rect x="138" y="310" width="624" height="26" fill="#7a3022"/><rect x="347" y="316" width="206" height="245" fill="#422e27"/>
+<path fill="url(#roof)" stroke="#87351e" stroke-width="5" d="M191 133Q450 234 709 133L807 275Q450 336 93 275Z"/>
+<path d="M217 143Q450 223 683 143" fill="none" stroke="#813827" stroke-width="23"/><path d="M217 141Q450 221 683 141" fill="none" stroke="#edc188" stroke-width="8"/>
+<use xlink:href="#fin"/><use xlink:href="#fin" transform="translate(900) scale(-1 1)"/>
+<path d="M82 267Q450 339 818 267L780 310Q450 350 120 310Z" fill="#265b52" stroke="#78331f" stroke-width="5"/><path d="M85 268Q450 340 815 268" stroke="#fdd291" stroke-width="7" fill="none"/>
+<use xlink:href="#window"/><use xlink:href="#window" transform="translate(900) scale(-1 1)"/>
+<path fill="#efce9e" d="M131 316H155V556H131ZM745 316H769V556H745ZM335 330H356V560H335ZM544 330H565V560H544Z"/>
+<rect x="384" y="384" width="132" height="175" fill="#8e2e1c" stroke="#e6c49a" stroke-width="13"/><path stroke="#4c271c" stroke-width="5" d="M450 391V554"/><path stroke="#b6522d" stroke-width="3" fill="none" d="M397 399H439V542H397ZM461 399H503V542H461Z"/>
+<g stroke="#efbb68" fill="none" stroke-width="4"><circle cx="429" cy="466" r="8"/><circle cx="471" cy="466" r="8"/></g>
+<rect x="394" y="326" width="112" height="41" fill="#254e45" stroke="#f2be71" stroke-width="4"/><text x="450" y="356" text-anchor="middle" fill="#ffdb99" font-family="KaiTi,serif" font-size="26">寶樹</text>
+<use xlink:href="#lantern" x="362" y="308"/><use xlink:href="#lantern" x="538" y="308"/>
+<path d="M0 548H337V571H0ZM563 548H900V571H563Z" fill="#bca68c"/><path d="M0 572H900" stroke="#605649" stroke-width="6"/><path d="M337 555H563L609 596H291Z" fill="#dac4a6"/><path d="M337 555H563M323 568H577M309 582H591M291 596H609" stroke="#987c60" stroke-width="5"/>
+</svg>

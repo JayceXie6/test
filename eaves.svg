@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 760" width="960" height="760">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#eee9dd"/><stop offset="1" stop-color="#fff3d6"/></linearGradient>
+<linearGradient id="tile" x2="1" y2="0"><stop stop-color="#572f28"/><stop offset=".3" stop-color="#a8472b"/><stop offset=".68" stop-color="#d47c4c"/><stop offset=".85" stop-color="#ebac78"/><stop offset="1" stop-color="#723428"/></linearGradient>
+<pattern id="tiles" width="23" height="42" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .17 -.55 1 0 0)"><rect width="23" height="42" fill="#883b27"/><path d="M0 0H23V39Q11 45 0 39Z" fill="url(#tile)"/><path d="M0 37Q10 43 23 37" fill="none" stroke="#642b21" stroke-width="2"/></pattern>
+<pattern id="brick" width="99" height="46" patternUnits="userSpaceOnUse" patternTransform="skewY(9)"><rect width="99" height="46" fill="#e0ae81"/><path fill="#a3452d" d="M1 1H98V22H1ZM0 24H48V45H0Z"/><path fill="#b65332" d="M50 24H99V45H50Z"/></pattern>
+<linearGradient id="shade" x2="0" y2="1"><stop stop-color="#271918"/><stop offset="1" stop-color="#552c22" stop-opacity="0"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".53" numOctaves="3" stitchTiles="stitch"/></filter>
+<g id="ridge">
+<path d="M0 0C90 195 268 227 483 255L1030 316V393L461 316Q72 252 0 0" fill="#482924"/>
+<path d="M0 0C113 192 280 214 492 246L1030 304V350L480 284C228 252 67 185 0 0" fill="#b34d2e"/>
+<path d="M0 0C115 194 277 218 492 249L1030 307" stroke="#efb77e" stroke-width="5" fill="none"/>
+<path d="M23 44C122 207 288 235 490 263L1030 324" stroke="#773122" stroke-width="7" fill="none"/>
+<path d="M17 47C99 214 269 264 478 291L1030 356" fill="none" stroke="#e8d2ab" stroke-width="9"/>
+<path d="M145 199Q229 249 379 274Q213 264 145 199" fill="#598073"/>
+</g>
+<g id="bracket"><path d="M0 0L56 6 40 76 23 92 2 85Z" fill="#3f251e"/><path d="M0 0L18 4 13 73 2 85Z" fill="#975330"/><path d="M0 11L51 19M0 25L46 33" stroke="#bd8654" stroke-width="3"/></g>
+</defs>
+<rect width="960" height="760" fill="url(#sky)"/>
+<circle cx="643" cy="218" r="108" fill="#d77b51" opacity=".79"/>
+<g fill="none" stroke="#594637" stroke-linecap="round" stroke-width="3"><path d="M368 133q12-1 20 9q6-14 24-18M432 90q9 0 15 7q8-12 19-12M468 150q8-2 15 5q5-9 15-11"/></g>
+<g opacity=".34"><use xlink:href="#ridge" transform="translate(740 180) scale(.66)"/><path d="M740 180Q771 366 1060 427V550H570Z" fill="#8e5a46"/></g>
+<path d="M0 436L960 564V760H0Z" fill="url(#brick)"/>
+<path d="M0 436L960 564V760L0 655Z" fill="url(#shade)"/>
+<path d="M61 575L369 624V800H61Z" fill="#d3ac83"/><path d="M84 603L345 645V800H84Z" fill="#48271f"/><path d="M103 619L329 655V800H103Z" fill="#703529"/>
+<path d="M140 630V760M171 636V760M202 639V760M233 646V760M264 650V760M295 656V760" stroke="#42201c" stroke-width="10"/>
+<path d="M0 374Q327 519 960 521V718Q397 604 0 532Z" fill="#39211b"/>
+<path d="M0 506L960 677V696L0 526Z" fill="#845033"/>
+<path d="M0 510L960 681" stroke="#c8975e" stroke-width="3"/>
+<use xlink:href="#bracket" x="45" y="451"/><use xlink:href="#bracket" x="177" y="474"/><use xlink:href="#bracket" x="324" y="499"/><use xlink:href="#bracket" x="486" y="529"/><use xlink:href="#bracket" x="666" y="561"/><use xlink:href="#bracket" x="860" y="594"/>
+<path d="M157 204Q243 302 465 346L1060 421V648Q431 536 -90 417Z" fill="url(#tiles)"/>
+<path d="M-70 412Q454 533 1000 633" stroke="#442920" stroke-width="27" fill="none"/>
+<path d="M-70 405Q454 526 1000 626" stroke="#d28e61" stroke-width="7" fill="none"/>
+<path d="M-70 427Q454 548 1000 648" stroke="#986949" stroke-width="5" fill="none"/>
+<use xlink:href="#ridge" transform="translate(216 49) scale(.94 1.02)"/>
+<use xlink:href="#ridge" transform="translate(108 99)"/>
+<path d="M107 99Q158 261 342 343L242 313Q140 226 107 99" fill="#953b27"/>
+<path d="M107 99Q152 244 326 332" fill="none" stroke="#e5bc8f" stroke-width="4"/>
+<rect width="100%" height="100%" filter="url(#grain)" opacity=".18" style="mix-blend-mode:multiply"/>
+</svg>

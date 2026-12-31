@@ -1,21 +1,29 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>测试页面</title>
-  <style>
-    body { margin: 0; padding: 24px 16px; font-family: system-ui, "Microsoft YaHei", sans-serif; line-height: 1.7; background: #f5f5f5; color: #222; }
-    main { max-width: 640px; margin: 0 auto; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>测试页面</h1>
-    <p>如果你能看到这一行字，说明网页已经能正常访问。</p>
-    <p>生成时间：2026-12-24</p>
-    <p>屏幕宽度：<span id="w"></span> 像素</p>
-  </main>
-  <script>document.getElementById('w').textContent = window.innerWidth;</script>
-</body>
-</html>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>宝树传芳 · 南安杏东谢氏</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4eb;color:#273d37;font:17px/1.8 system-ui,'Microsoft YaHei',sans-serif}header,main,footer{width:min(1100px,92%);margin:auto}header,nav,.bar,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.bar{justify-content:space-between}header{padding:20px 0;border-bottom:1px solid #bcb9a9}a{color:inherit;text-decoration:none}header>a,h1,h2,h3,article{font-family:STSong,SimSun,serif}header>a{font-size:24px;font-weight:bold;letter-spacing:3px}b{background:#933b2b;color:white;padding:4px 6px;border-radius:4px;margin-right:10px}nav{gap:22px}nav a[aria-current],a:hover{color:#933b2b;text-decoration:underline;text-underline-offset:7px}main{min-height:70vh;padding:25px 0}h1{font-size:clamp(32px,5vw,55px);letter-spacing:.06em;margin:12px 0}h2,h3{margin:10px 0}small,footer,.note{color:#65695f;font-size:15px}footer{border-top:1px solid #cbc6b7;padding:20px 0}.hero{display:grid;grid-template-columns:1fr 1fr;background:#eee9da;align-items:center;overflow:hidden}.hero>div{padding:clamp(20px,4vw,54px)}.hero img{width:100%;display:block;mix-blend-mode:multiply}.hero small{color:#913c2c;letter-spacing:3px}.btn,button,input,textarea,select{font:inherit;color:inherit;border:1px solid #bbbba9;background:#fffef8;padding:8px 14px;border-radius:5px;max-width:100%;min-width:0}button,.btn,select{cursor:pointer}button:hover,.btn:hover{border-color:#933b2b;text-decoration:none}.primary,button[aria-pressed=true]{background:#284b40;color:white;border-color:#284b40}button:disabled{opacity:.45;cursor:default}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px;margin:24px 0}.card,#paper,aside{background:#fffef8;border:1px solid #ddd7c7;padding:22px}.card small{display:block}.card strong{font: bold 23px/2 STSong,SimSun,serif}.bar,.row{margin:14px 0}#num{width:78px;padding:8px}#paper{padding:clamp(8px,2vw,24px);overflow:auto}#scan{display:block;width:100%;cursor:zoom-in}#scan.large{width:2200px;cursor:zoom-out}article{white-space:pre-wrap;overflow-wrap:anywhere;font-size:21px;line-height:1.95;max-width:40em;margin:12px auto;color:#282c28}#q{flex:1;width:100px}.hit{display:block;border-bottom:1px solid #d1cebf;padding:14px 0;overflow-wrap:anywhere}.hit small{display:block}form{max-width:680px}label{display:block;margin:15px 0}label input:not([type=checkbox]),textarea,label select{display:block;width:100%}aside{border-left:4px solid #933b2b}#status{color:#903320} @media(max-width:760px){.hero{grid-template-columns:1fr}.hero img{max-height:230px;object-fit:contain}nav{width:100%;justify-content:space-between;gap:4px;font-size:16px}button,.btn,select{padding:8px 10px}.row,.bar{gap:6px}.grid{gap:9px}.card{padding:12px}header{padding:12px 0}main{padding:14px 0}article{font-size:19px}}
+.welcome{text-align:center;padding:clamp(64px,12vh,150px) 16px;background:#eee9da}.welcome small{color:#933b2b;letter-spacing:.4em}.welcome h1{letter-spacing:.14em}.welcome p{margin:18px auto 30px;text-wrap:balance}summary{cursor:pointer;color:#933b2b}
+.notice{margin-bottom:16px;padding:12px 16px;font-size:16px}.notice a{color:#943c25;text-decoration:underline;text-underline-offset:4px}#copy{position:relative;min-height:150px}#copy::after{content:'';position:absolute;inset:0;pointer-events:none;background:url('watermark.svg') center top repeat;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.local{max-width:850px;margin:20px auto}.local small{letter-spacing:.2em;color:#943c25}.local p{line-height:2;max-width:42em}.local figure{margin:0 0 28px}.local img{width:100%;display:block;max-height:420px;object-fit:cover;object-position:center 28%}.local figcaption{font-size:14px;color:#65594b;margin-top:6px}@media(max-width:420px){nav{font-size:clamp(13px,3.85vw,16px)}}
+#history{font-size:14px;color:#65695f}#history summary{color:inherit;width:fit-content;padding:8px 0}#history summary:hover{color:#933b2b}#history dl{display:grid;grid-template-columns:4em 1fr;gap:6px 16px;max-width:44em;margin:4px 0 14px}#history dd{margin:0;color:#414a43}
+</style></head><body>
+<header><a href="#home"><b>謝</b>宝树传芳</a><nav><a href="#home">首页</a><a href="#intro">家乡介绍</a><a href="#scenery">家乡风景</a><a href="#read">在线读谱</a><a href="#message">留言板</a></nav></header>
+<main>
+<section id="home"><div class="welcome"><small>南安杏东谢氏</small><h1>宝树传芳</h1><p>这里是南安杏东谢氏族人相聚的地方。<br>欢迎写下你记得的家乡故事，或给我们捎个口信。</p><a class="btn primary" href="#message">给我们留言 →</a></div></section>
+<section id="intro" class="local" hidden><small>福建 · 泉州 · 南安</small><h1>家乡介绍</h1><h2>我们的家乡，杏东</h2><p>杏东在福建泉州南安，是我们谢氏族人的家乡。南安地处闽南，晋江流域的东溪、西溪流经南安。乡亲们平日说的闽南话，到了外地，往往听上几句就能认出同乡。</p><p>你从前回杏东，走的是哪条路？路上经过的地方，长辈用闽南话怎么称呼？如果你记得老地名、老屋的故事，或是家乡过节的习俗，欢迎写下来，也让没回过杏东的晚辈认识家乡。</p><div class="row"><a class="btn primary" href="#scenery">看家乡风景 →</a><a class="btn" href="#message">讲讲家乡故事</a></div></section>
+<section id="scenery" class="local" hidden><small>南安 · 杏东</small><h1>家乡风景</h1><figure><img src="eaves.svg" alt="闽南红瓦燕尾脊插画"><figcaption>闽南屋檐 · 示意插画，非杏东实景</figcaption></figure><h2>征集杏东的第一张照片</h2><p>老屋门前的巷子、回家的路、同一处地方的新旧照片，都欢迎分享。请先留言告诉我们拍摄地点、时间和联系方式，我们会联系你取图，确认授权后再展示。</p><a class="btn primary" href="#message">留言提供照片线索 →</a></section>
+<section id="read" hidden><aside class="notice">通过人工智能进行整理，如有任何错误，请见谅。有任何疑问请<a id="ask" href="#message">留言</a>。</aside><details><summary>分卷目录与阅读说明</summary><p>卷一 · 88 页　前 53 页可读四个版本，世系图可看影印和繁简识读稿。</p><div id="contents" class="row"></div><p><a class="btn" href="#read/2/1/scan">卷二 · 110 页影印 →</a></p><p class="note">本网站按原卷扫描顺序计页，含封面。识读稿中 □ 表示字迹不清，［甲/乙］表示读法存疑。简体由识读稿自动转换，姓名、亲属关系请核对影印。</p></details><div class="bar"><select id="volume" aria-label="选卷"><option value="1">卷一</option><option value="2">卷二</option></select><div class="row"><button id="prev">上一页</button><input type="number" min="1" id="num" aria-label="页码"><span id="total"></span><button id="go">跳转</button><button id="next">下一页</button></div></div>
+<h2 id="title"></h2><div id="tabs" class="row"></div><p id="hint" class="note"></p><div id="paper"><img id="scan" alt="原谱影印" tabindex="0"><article id="copy"></article></div><div class="bar"><a id="correct" class="btn">指出本页错误</a><button id="more">下一页 →</button></div>
+<details id="history">
+  <summary>版本记录 · v0.1 · 2026-12-31</summary>
+  <dl>
+    <dt>版本</dt><dd>v0.1</dd>
+    <dt>更新时间</dt><dd><time datetime="2026-12-31">2026 年 12 月 31 日</time></dd>
+    <dt>更新内容</dt><dd>本版为人工智能整理的首版。收录卷一、卷二共 198 页原始影印。人工智能对卷一全部 88 页进行文字识别，整理出繁体识读稿和简体原文，并将前 53 页译成白话文。卷二暂仅提供影印。支持按页翻阅、跳转、放大影印和同页切换版本，所有版本均添加浅色域名水印。</dd>
+    <dt>处理人</dt><dd>xiesijie</dd>
+  </dl>
+</details></section>
+<section id="message" hidden><h2>私密留言板</h2><p>留言和联系方式仅供整理者查看，用于核对资料或回复。请勿填写他人的联系方式或身份证号。</p><aside id="warning">留言服务尚未接通，暂时不能提交。</aside>
+<form id="form"><label>留言类型<select name="kind" id="kind"><option>寻根寻亲</option><option>族谱纠错</option><option>补充资料</option><option>其他建议</option></select></label><label>称呼（选填）<input name="name" maxlength="40"></label><label>联系方式（微信、电话或邮箱任选一种）<input required name="contact" maxlength="120"></label><label>相关卷页（选填）<input name="page" id="ref" maxlength="40"></label><label>留言内容<textarea required name="body" rows="6" maxlength="2000"></textarea></label><label><input required type="checkbox" name="consent"> 同意整理者保存上述信息并就本次留言联系我</label><button class="primary" id="submit" disabled>提交私密留言</button><p role="status" id="status"></p></form></section>
+</main><footer>宝树传芳　/　南安杏东谢氏</footer>
+<script src="themes.js"></script><script src="pages/book.js"></script><script src="app.js"></script></body></html>
