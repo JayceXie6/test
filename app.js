@@ -195,16 +195,20 @@ function route(){
   }
 }
 window.addEventListener('hashchange',route); route();
-// 静态托管时留空；接通留言服务后填写 HTTPS 接口地址。
-const endpoint=location.origin==='http://127.0.0.1:8765'?'/messages':'';
+// 仅正式域名使用线上接口，本机试用不外发。
+const localMessages=location.origin==='http://127.0.0.1:8765';
+const endpoint=localMessages?'/messages':location.origin==='https://baoshuchuanfang.com'
+  ?'https://baoshuchuanfang-api.xiesijie1.workers.dev/messages':'';
 if(endpoint){
-  $('warning').textContent='本机试用：留言仅保存到这台电脑。'; $('submit').disabled=false;
+  $('warning').textContent=localMessages?'本机试用：留言仅保存到这台电脑。':'留言和联系方式将经 Cloudflare 转发，可能在境外处理，保存至整理者的飞书多维表格。';
+  $('submit').disabled=false;
   $('form').onsubmit=async e=>{
     e.preventDefault(); const data=Object.fromEntries(new FormData(e.target));
     if(!data.contact.trim()||!data.body.trim()){ $('status').textContent='请填写联系方式和留言内容。';return; }
     $('submit').disabled=true; $('status').textContent='正在提交…';
     try{
       const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      if(r.status===429){ $('status').textContent='提交过于频繁，请等一分钟再试。'; return; }
       if(!r.ok||!(await r.json()).saved) throw Error();
       e.target.reset(); $('status').textContent='留言已保存，谢谢！';
     }catch{ $('status').textContent='未能确认保存，请检查连接后再试。'; }
